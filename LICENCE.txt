@@ -1,0 +1,19 @@
+Version beta de cette licence, pas encore relue par un juriste.
+
+LICENCE D'UTILISATION DE RENDEO
+Copyright (c) 2026 Taylor, auteur et titulaire des droits. Tous droits reserves.
+Projet cree avec l'aide de Claude, une IA d'Anthropic. Anthropic n'est ni partenaire ni titulaire de ce projet.
+
+1. Utilisation. Vous pouvez telecharger l'application depuis sa page officielle, l'installer et l'utiliser gratuitement, pour votre usage personnel, avec votre propre materiel.
+2. Interdit sans accord ecrit prealable du titulaire :
+   a) modifier, adapter ou traduire l'application ;
+   b) reutiliser tout ou partie de l'application dans un autre projet ;
+   c) la redistribuer, la republier ou l'heberger ailleurs ; partagez le lien officiel ;
+   d) la vendre, la louer ou en faire un service payant ;
+   e) la decompiler ou chercher a en obtenir le code source, sauf dans les cas ou la loi l'autorise ;
+   f) retirer le nom de l'auteur ou les mentions de droits.
+3. Code source. Il n'est pas fourni et reste prive. Aucune personne, entreprise ni organisme ne peut l'obtenir ou le modifier sans accord ecrit du titulaire, sauf obligation legale.
+4. Fin. Le non-respect de cette licence met fin au droit d'utiliser l'application.
+5. Morceaux tiers. Ceux cites dans MENTIONS.txt appartiennent a leurs auteurs et gardent leur propre licence ; les interdictions ci-dessus ne s'y appliquent pas.
+6. Garantie. L'application est fournie telle quelle, sans garantie, dans les limites permises par la loi.
+7. Les droits que la loi vous donne malgre tout restent intacts.
