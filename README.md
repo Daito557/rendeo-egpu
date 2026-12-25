@@ -32,6 +32,17 @@ One PC can know several handhelds, but only one uses the card at a time. Two hom
 - Games with anti-cheat (Fortnite, Warzone, Valorant, Apex, Battlefield, GTA V, FiveM and others) are **blocked on purpose**, to protect players from bans. No list is perfect: use Rendeo for single-player games only, never online.
 - If the connection is lost for good, the game has to be restarted.
 
+## A game does not work? Tell us
+The goal is to support as many games as possible, one after another. Only Far Cry 5 has been tried so far, so your reports decide what gets fixed next.
+Open the **Issues** tab of this repository, one report per game, with:
+- the name of the game and where it comes from (Steam, Ubisoft, Epic...);
+- your handheld, your graphics card, your Linux version and NVIDIA driver version;
+- what you see: crash, black screen, missing textures, stutters, low frame rate, and when it happens;
+- a screenshot if you can.
+
+Never post your pairing code or the `.cle` files: they are your keys. Games blocked because of anti-cheat are blocked on purpose, please do not report them.
+
+**Un souci dans un jeu ?** Dites-le-nous dans l'onglet **Issues**, un message par jeu, en francais ou en anglais : nom du jeu, console, carte graphique, et ce qui se passe. Le but est d'en faire marcher le plus possible. Ne donnez jamais votre code ni vos fichiers `.cle`.
 ## Licence
 Free for personal use. Reuse, modification, redistribution and resale require prior written permission. The source code is private: see LICENCE.txt. Third-party parts keep their own licences: see MENTIONS.txt.
 
