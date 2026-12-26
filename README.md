@@ -1,6 +1,6 @@
 # Rendeo eGPU - boost your ROG Ally with your own PC's graphics card
 
-### [Download the beta / Telecharger la beta (0.1)](https://github.com/Daito557/rendeo-egpu/releases/tag/v0.1-beta)
+### [Download the beta / Télécharger la bêta (0.1)](https://github.com/Daito557/rendeo-egpu/releases/tag/v0.1-beta)
 
 **GPU over IP for DirectX 11 games: the game runs on the ROG Ally, a remote NVIDIA GPU in your own PC renders it over Wi-Fi.**
 
@@ -12,8 +12,8 @@ Usual ways: update drivers, use Turbo mode on the charger, lower the settings, t
 Rendeo explores another one: borrowing the graphics card of a PC you already own, without a dock or a cable. Measured so far in one game, Far Cry 5 (ultra, 1280x1024, ROG Ally Z1 Extreme + RTX 4060 over 5 GHz Wi-Fi): about 60 to 95 rendered frames per second depending on the scene, no generated frames. A same-scene comparison with the handheld alone has not been made yet.
 
 ## Comment booster sa ROG Ally ?
-Rendeo sert a utiliser la carte graphique de **votre propre** PC depuis la console, par le Wi-Fi de la maison, sans boitier ni cable.
-Le jeu tourne sur la console ; la carte du PC dessine, et l'image revient sur la console. Mesure pour l'instant dans un seul jeu, Far Cry 5 (ultra, 1280x1024, ROG Ally Z1 Extreme et RTX 4060 en Wi-Fi 5 GHz) : environ 60 a 95 images calculees par seconde selon l'endroit, aucune image inventee. La comparaison avec la console seule, au meme endroit, reste a faire.
+Rendéo sert à utiliser la carte graphique de **votre propre** PC depuis la console, par le Wi-Fi de la maison, sans boîtier ni câble.
+Le jeu tourne sur la console ; la carte du PC dessine, et l'image revient sur la console. Mesuré pour l'instant dans un seul jeu, Far Cry 5 (ultra, 1280x1024, ROG Ally Z1 Extreme et RTX 4060 en Wi-Fi 5 GHz) : environ 60 à 95 images calculées par seconde selon l'endroit, aucune image inventée. La comparaison avec la console seule, au même endroit, reste à faire.
 
 ## Rendeo or Moonlight: what is the difference?
 | | Game streaming (Moonlight, Sunshine, Steam Link, Parsec) | Rendeo (remote GPU rendering) |
@@ -26,7 +26,7 @@ Le jeu tourne sur la console ; la carte du PC dessine, et l'image revient sur la
 
 If your games are already installed on the PC, streaming is the simpler choice. Rendeo is for games that live on the handheld: a network GPU, or "wireless eGPU". It only works inside the games you start with it; it does not add a graphics card to Windows itself.
 
-**En francais :** en streaming, le jeu tourne sur le PC et la console affiche la video. Avec Rendeo, le jeu est installe et tourne sur la console ; la carte graphique du PC, a distance, fait seulement le dessin, et l'image revient compressee par le Wi-Fi.
+**En français :** en streaming, le jeu tourne sur le PC et la console affiche la vidéo. Avec Rendéo, le jeu est installé et tourne sur la console ; la carte graphique du PC, à distance, fait seulement le dessin, et l'image revient compressée par le Wi-Fi.
 
 ## Install
 Download both files from the Releases page of this repository, the only official source.
@@ -59,7 +59,7 @@ Open the **Issues** tab of this repository, one report per game, with:
 
 Never post your pairing code or the `.cle` files: they are your keys. Games blocked because of anti-cheat are blocked on purpose, please do not report them.
 
-**Un souci dans un jeu ?** Dites-le-nous dans l'onglet **Issues**, un message par jeu, en francais ou en anglais : nom du jeu, console, carte graphique, et ce qui se passe. Le but est d'en faire marcher le plus possible. Ne donnez jamais votre code ni vos fichiers `.cle`.
+**Un souci dans un jeu ?** Dites-le-nous dans l'onglet **Issues**, un message par jeu, en français ou en anglais : nom du jeu, console, carte graphique, et ce qui se passe. Le but est d'en faire marcher le plus possible. Ne donnez jamais votre code ni vos fichiers `.cle`.
 ## Licence
 Free for personal use. Reuse, modification, redistribution and resale require prior written permission. The source code is private: see LICENCE.txt. Third-party parts keep their own licences: see MENTIONS.txt.
 
