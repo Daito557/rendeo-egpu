@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rendeo: wireless eGPU for ROG Ally, using your own PC's graphics card</title>
+<meta name="description" content="Rendeo is a wireless eGPU for ROG Ally: the game runs on the handheld and your PC's NVIDIA card renders it over Wi-Fi. GPU over IP for DirectX 11. Free beta.">
+<link rel="canonical" href="https://daito557.github.io/rendeo-egpu/">
+<link rel="alternate" hreflang="en" href="https://daito557.github.io/rendeo-egpu/">
+<link rel="alternate" hreflang="fr" href="https://daito557.github.io/rendeo-egpu/fr/">
+<link rel="alternate" hreflang="x-default" href="https://daito557.github.io/rendeo-egpu/">
+<meta property="og:title" content="Rendeo: a wireless eGPU for ROG Ally">
+<meta property="og:description" content="The game runs on the handheld. Your own PC's graphics card draws it over Wi-Fi.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://daito557.github.io/rendeo-egpu/">
+<style>
+/* Orange = ce qui part de la console. Bleu = ce qui revient du PC. Partout sur le site. */
+:root {
+  --fond: #10151c; --carte: #18202a; --trait: #2c3846;
+  --texte: #e9edf2; --doux: #a9b5c3;
+  --aller: #ff9550; --retour: #74c7ff;
+  --titre: Bahnschrift, "DIN Alternate", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --corps: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--fond); color: var(--texte); font: 1.0625rem/1.65 var(--corps); }
+.page { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
+a { color: var(--retour); text-underline-offset: .2em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--aller); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--titre); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.1rem, 6vw, 3.6rem); font-weight: 600; max-width: 17ch; }
+h2 { font-size: clamp(1.5rem, 3.4vw, 2.1rem); font-weight: 600; margin-bottom: .8rem; }
+h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: .35rem; }
+p, ul, ol { max-width: 66ch; margin: 0 0 1rem; }
+li { margin-bottom: .4rem; }
+code { font-family: "Cascadia Mono", Consolas, monospace; font-size: .92em; background: #0b0f14; padding: .12em .4em; border-radius: 4px; overflow-wrap: anywhere; }
+
+.haut { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem 0; }
+.marque { font: 600 1.25rem var(--titre); color: var(--texte); text-decoration: none; }
+.haut nav { display: flex; gap: 1.25rem; }
+
+.accueil { padding: clamp(2rem, 6vw, 4.5rem) 0 2.5rem; }
+.accueil > p { font-size: 1.2rem; color: var(--doux); margin: 1.25rem 0 1.75rem; max-width: 56ch; }
+.boutons { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; }
+.bouton { background: var(--aller); color: #1d0f04; font: 600 1.1rem var(--titre); padding: .8rem 1.4rem; border-radius: 8px; text-decoration: none; }
+.bouton:hover { background: #ffab74; }
+
+.liaison { display: grid; grid-template-columns: 1fr 1.5fr 1fr; align-items: stretch; background: var(--carte); border: 1px solid var(--trait); border-radius: 14px; padding: clamp(1.1rem, 3vw, 2rem); gap: clamp(1rem, 3vw, 2rem); }
+.machine { display: flex; flex-direction: column; justify-content: center; }
+.machine svg { width: 100%; max-width: 9.5rem; height: auto; margin-bottom: .9rem; }
+.machine p { margin: 0; color: var(--doux); font-size: 1rem; line-height: 1.5; }
+.voies { display: flex; flex-direction: column; justify-content: center; gap: 1.75rem; }
+.voie span { display: block; margin-bottom: .5rem; font-size: 1rem; line-height: 1.4; }
+.voie i { display: block; height: 4px; background: repeating-linear-gradient(90deg, currentColor 0 14px, transparent 14px 26px); animation: va 1.1s linear infinite; }
+.aller { color: var(--aller); } .retour { color: var(--retour); }
+.retour i { animation-direction: reverse; }
+@keyframes va { to { background-position: 26px 0; } }
+
+section { padding: clamp(2.25rem, 5vw, 3.5rem) 0 0; }
+.tableau { overflow-x: auto; margin-bottom: 1.25rem; }
+table { width: 100%; min-width: 34rem; border-collapse: collapse; font-size: 1rem; }
+th, td { text-align: left; vertical-align: top; padding: .75rem 1rem .75rem 0; border-bottom: 1px solid var(--trait); }
+thead th { font-family: var(--titre); }
+tbody th { font-weight: 400; color: var(--doux); width: 30%; }
+.deux { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2.5rem; }
+.deux ol, .deux ul { padding-left: 1.25rem; }
+.mesure { font: 600 clamp(2.4rem, 7vw, 3.8rem)/1.1 var(--titre); margin-bottom: .4rem; }
+.pied { margin-top: 4rem; padding: 1.75rem 0 3rem; border-top: 1px solid var(--trait); color: var(--doux); font-size: 1rem; }
+
+@media (max-width: 44rem) {
+  .liaison { grid-template-columns: 1fr; }
+  .machine svg { max-width: 7.5rem; }
+  .deux { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .voie i { animation: none; } }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Rendeo eGPU","alternateName":"Rendéo eGPU","applicationCategory":"GameApplication","operatingSystem":"Windows 11 (handheld), 64-bit Linux (PC)","softwareVersion":"0.1-beta","inLanguage":"en","description":"Wireless eGPU for ROG Ally: the game runs on the handheld, a remote NVIDIA GPU renders it over Wi-Fi (GPU over IP, DirectX 11).","url":"https://daito557.github.io/rendeo-egpu/","downloadUrl":"https://github.com/Daito557/rendeo-egpu/releases/tag/v0.1-beta","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Taylor"}}
+</script>
+</head>
+<body>
+<div class="page">
+<header class="haut">
+  <a class="marque" href="./">Rendeo</a>
+  <nav aria-label="Links"><a href="https://github.com/Daito557/rendeo-egpu">GitHub</a><a href="fr/" lang="fr" hreflang="fr">Français</a></nav>
+</header>
+
+<main>
+<div class="accueil">
+  <h1>Your ROG Ally, drawn by your PC's graphics card</h1>
+  <p>The game stays on the handheld. Your own NVIDIA card does the drawing, over your home Wi-Fi. No dock and no cable between the two.</p>
+  <div class="boutons">
+    <a class="bouton" href="https://github.com/Daito557/rendeo-egpu/releases/tag/v0.1-beta">Download beta 0.1</a>
+    <a href="#install">See what you need</a>
+  </div>
+</div>
+
+<div class="liaison">
+  <div class="machine">
+    <svg viewBox="0 0 160 84" fill="none" stroke="#ff9550" stroke-width="4" aria-hidden="true"><rect x="4" y="12" width="152" height="60" rx="22"/><rect x="42" y="20" width="76" height="44" rx="3"/><circle cx="23" cy="34" r="6"/><circle cx="137" cy="50" r="6"/><path d="M137 26v10M132 31h10M23 48v10M18 53h10"/></svg>
+    <h3>ROG Ally</h3>
+    <p>The game is installed and runs here.</p>
+  </div>
+  <div class="voies">
+    <div class="voie aller"><span>The handheld sends drawing commands</span><i></i></div>
+    <div class="voie retour"><span>The PC sends back the finished picture</span><i></i></div>
+  </div>
+  <div class="machine">
+    <svg viewBox="0 0 160 84" fill="none" stroke="#74c7ff" stroke-width="4" aria-hidden="true"><path d="M8 6v72"/><rect x="8" y="16" width="144" height="46" rx="5"/><circle cx="50" cy="39" r="15"/><circle cx="110" cy="39" r="15"/><path d="M50 30v18M41 39h18M110 30v18M101 39h18M30 62v10h56V62"/></svg>
+    <h3>Your PC</h3>
+    <p>Its NVIDIA card draws the game.</p>
+  </div>
+</div>
+
+<section>
+  <h2>How do I get more FPS on a ROG Ally?</h2>
+  <p>Start with the simple things: current drivers, Turbo mode on the charger, slightly lower game settings, FSR turned on. A wired eGPU is the most solid option if you want to go further.</p>
+  <p>Rendeo tries another way: borrowing the graphics card of a PC you already own.</p>
+</section>
+
+<section>
+  <h2>Can an eGPU work without a cable?</h2>
+  <p class="mesure">60 to 95 FPS</p>
+  <p>That is what we measured in Far Cry 5, depending on the scene. Ultra settings, 1280 × 1024, ROG Ally Z1 Extreme and RTX 4060, 5 GHz Wi-Fi. No generated frames.</p>
+  <p>Far Cry 5 is the only commercial game tried so far. We have not yet compared the same scene with the handheld alone, so we do not promise a gain.</p>
+</section>
+
+<section>
+  <h2>Rendeo or Moonlight: what is the difference?</h2>
+  <div class="tableau"><table>
+    <thead><tr><td></td><th scope="col">Streaming (Moonlight, Sunshine, Steam Link, Parsec)</th><th scope="col">Rendeo</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Where the game runs</th><td>On the PC</td><td>On the handheld</td></tr>
+      <tr><th scope="row">What the PC does</th><td>The whole game</td><td>Only the drawing</td></tr>
+      <tr><th scope="row">What goes to the PC</th><td>Your controls</td><td>DirectX 11 drawing commands</td></tr>
+      <tr><th scope="row">What comes back</th><td>Video and sound</td><td>The compressed picture</td></tr>
+      <tr><th scope="row">Maturity</th><td>Mature, works with most games</td><td>First beta, one game tried</td></tr>
+    </tbody>
+  </table></div>
+  <p>If your games are already on the PC, streaming is simpler. Rendeo is for games installed on the handheld. The idea is also called GPU over IP, remote GPU or GPU over network.</p>
+</section>
+
+<section id="install">
+  <h2>What do I need to try it?</h2>
+  <div class="deux">
+    <div>
+      <h3>The PC with the graphics card</h3>
+      <ul><li>64-bit Linux, glibc 2.38 or newer</li><li>An NVIDIA card with a recent driver (tested only with an RTX 4060 on Arch Linux)</li><li>The Vulkan loader installed</li></ul>
+      <ol><li>Unpack <code>Rendeo-PC.tar.gz</code>.</li><li>Run <code>./rendeo-pc.sh code my-handheld</code> once and keep the code to yourself.</li><li>Before playing, run <code>./rendeo-pc.sh start</code>.</li></ol>
+    </div>
+    <div>
+      <h3>The handheld</h3>
+      <ul><li>Windows 11, tested on a ROG Ally Z1 Extreme</li><li>A single-player, 64-bit DirectX 11 game without anti-cheat</li><li>Your home 5 GHz Wi-Fi</li></ul>
+      <ol><li>Unzip <code>Rendeo-Console.zip</code> and open <code>Rendeo.exe</code>.</li><li>Type the PC's code, only once.</li><li>Choose a game and start it.</li></ol>
+    </div>
+  </div>
+  <p>The application is not code-signed: Windows may show a warning.</p>
+</section>
+
+<section>
+  <h2>What does not work yet?</h2>
+  <ul>
+    <li>Windows on the PC side, and AMD or Intel cards on the PC side.</li>
+    <li>DirectX 12, Vulkan and 32-bit games.</li>
+    <li>Short pauses can still happen when a game loads new textures.</li>
+    <li>The link is not encrypted: stay on your home network and never open port 4067 to the Internet.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>What about games with anti-cheat?</h2>
+  <p>Fortnite, Warzone, Valorant, Apex, Battlefield, GTA V, FiveM and others are blocked on purpose, to keep you from being banned. No list is perfect: use Rendeo for single-player games only, never online.</p>
+</section>
+
+<section>
+  <h2>A problem in a game?</h2>
+  <p>Your reports decide what gets fixed next. <a href="https://github.com/Daito557/rendeo-egpu/issues">Open one report per game on GitHub</a> with the name of the game, your handheld, your graphics card and what happens. Never post your code or your <code>.cle</code> files.</p>
+</section>
+</main>
+
+<footer class="pied">
+  <p>Rendeo is made by Taylor, with the help of Claude, an AI by Anthropic. Free for personal use; <a href="https://github.com/Daito557/rendeo-egpu/blob/main/LICENCE.txt">read the licence</a>.</p>
+  <p>Independent project, not affiliated with ASUS, NVIDIA, AMD, Microsoft or Anthropic.</p>
+</footer>
+</div>
+</body>
+</html>
