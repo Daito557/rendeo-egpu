@@ -49,6 +49,21 @@ One PC can know several handhelds, but only one uses the card at a time. Two hom
 - Games with anti-cheat (Fortnite, Warzone, Valorant, Apex, Battlefield, GTA V, FiveM and others) are **blocked on purpose**, to protect players from bans. No list is perfect: use Rendeo for single-player games only, never online.
 - If the connection is lost for good, the game has to be restarted.
 
+## Why should you trust us?
+- **In the game folder:** Rendeo adds three files when the game starts and removes them when you quit. If a file with the same name is already there (a mod, for example), it stops and replaces nothing. If the handheld shuts down in the middle of a game, they are removed the next time you start a game with Rendeo.
+- **In Windows:** no driver installed, nothing written to the registry, no administrator rights requested. The application is not code-signed, so Windows may show a warning.
+- **On the network:** it connects only to your PC. No account, no ads, no statistics sent.
+- **The code:** your PC creates it, and it holds the PC's address and a secret. At each connection, both sides prove that they know the secret without sending it. The game data itself is not encrypted.
+- **The source code is private by choice**, to keep control of the project. You cannot read the program yourself; if that bothers you, it is better not to install it.
+- **Check your files:** download them only from this repository and compare their SHA-256 (`Get-FileHash` on Windows, `sha256sum` on Linux).
+
+| File (0.1 beta) | SHA-256 |
+|---|---|
+| Rendeo-Console.zip | `cab0981492744bfa7f60e0b43def7ac262ee433bdbf3aa754520d7a15b17335b` |
+| Rendeo-PC.tar.gz | `33191e56d36436befc02ec09b990d7ade8cba34fefdb78464de6fd50589a0aaf` |
+
+**En français :** Rendéo pose trois fichiers à côté du jeu et les retire quand vous quittez. L'application n'installe aucun pilote, n'écrit pas dans le registre et se connecte seulement à votre PC. Le code source est privé par choix. [Explications complètes en français](https://daito557.github.io/rendeo-egpu/fr/#confiance).
+
 ## A game does not work? Tell us
 The goal is to support as many games as possible, one after another. Only Far Cry 5 has been tried so far, so your reports decide what gets fixed next.
 Open the **Issues** tab of this repository, one report per game, with:
