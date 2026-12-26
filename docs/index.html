@@ -67,17 +67,20 @@ tbody th { font-weight: 400; color: var(--doux); width: 30%; }
 .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2.5rem; }
 .deux ol, .deux ul { padding-left: 1.25rem; }
 .mesure { font: 600 clamp(2.4rem, 7vw, 3.8rem)/1.1 var(--titre); margin-bottom: .4rem; }
+.vues { display: grid; grid-template-columns: 1.45fr 1fr; gap: 1.5rem; align-items: start; }
+.vues figure { margin: 0; } .vues img { width: 100%; height: auto; border: 1px solid var(--trait); border-radius: 10px; display: block; }
+.vues figcaption { color: var(--doux); font-size: 1rem; margin-top: .6rem; }
 .pied { margin-top: 4rem; padding: 1.75rem 0 3rem; border-top: 1px solid var(--trait); color: var(--doux); font-size: 1rem; }
 
 @media (max-width: 44rem) {
   .liaison { grid-template-columns: 1fr; }
   .machine svg { max-width: 7.5rem; }
-  .deux { grid-template-columns: 1fr; }
+  .deux, .vues { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .voie i { animation: none; } }
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Rendeo eGPU","alternateName":"Rendéo eGPU","applicationCategory":"GameApplication","operatingSystem":"Windows 11 (handheld), 64-bit Linux (PC)","softwareVersion":"0.1-beta","inLanguage":"en","description":"Wireless eGPU for ROG Ally: the game runs on the handheld, a remote NVIDIA GPU renders it over Wi-Fi (GPU over IP, DirectX 11).","url":"https://daito557.github.io/rendeo-egpu/","downloadUrl":"https://github.com/Daito557/rendeo-egpu/releases/tag/v0.1-beta","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Taylor"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Rendeo eGPU","alternateName":"Rendéo eGPU","applicationCategory":"GameApplication","operatingSystem":"Windows 11 (handheld), 64-bit Linux (PC), Windows 10/11 (PC, experimental)","softwareVersion":"0.2-beta","inLanguage":"en","description":"Wireless eGPU for ROG Ally: the game runs on the handheld, a remote NVIDIA GPU renders it over Wi-Fi (GPU over IP, DirectX 11).","url":"https://daito557.github.io/rendeo-egpu/","downloadUrl":"https://github.com/Daito557/rendeo-egpu/releases/tag/v0.2-beta","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Taylor"}}
 </script>
 </head>
 <body>
@@ -92,7 +95,7 @@ tbody th { font-weight: 400; color: var(--doux); width: 30%; }
   <h1>Your ROG Ally, drawn by your PC's graphics card</h1>
   <p>The game stays on the handheld. Your own NVIDIA card does the drawing, over your home Wi-Fi. No dock and no cable between the two.</p>
   <div class="boutons">
-    <a class="bouton" href="https://github.com/Daito557/rendeo-egpu/releases/tag/v0.1-beta">Download beta 0.1</a>
+    <a class="bouton" href="https://github.com/Daito557/rendeo-egpu/releases/tag/v0.2-beta">Download beta 0.2</a>
     <a href="#install">See what you need</a>
   </div>
 </div>
@@ -115,6 +118,15 @@ tbody th { font-weight: 400; color: var(--doux); width: 30%; }
 </div>
 
 <section>
+  <h2>What does it look like?</h2>
+  <div class="vues">
+    <figure><img src="/rendeo-egpu/photos/console.png" width="964" height="821" alt="Rendeo console: server ready, RTX 4060 found, empty command line"><figcaption>The console: server, card and errors</figcaption></figure>
+    <figure><img src="/rendeo-egpu/photos/jouer.png" width="660" height="889" alt="Rendeo page on the handheld, with Far Cry 5 in the list of games"><figcaption>On the handheld: choose a game and play</figcaption></figure>
+  </div>
+  <p style="margin-top:1rem">Real captures of our own setup. The PC's address was hidden. The application is in French for now.</p>
+</section>
+
+<section>
   <h2>How do I get more FPS on a ROG Ally?</h2>
   <p>Start with the simple things: current drivers, Turbo mode on the charger, slightly lower game settings, FSR turned on. A wired eGPU is the most solid option if you want to go further.</p>
   <p>Rendeo tries another way: borrowing the graphics card of a PC you already own.</p>
@@ -122,8 +134,8 @@ tbody th { font-weight: 400; color: var(--doux); width: 30%; }
 
 <section>
   <h2>Can an eGPU work without a cable?</h2>
-  <p class="mesure">60 to 95 FPS</p>
-  <p>That is what we measured in Far Cry 5, depending on the scene. Ultra settings, 1280 × 1024, ROG Ally Z1 Extreme and RTX 4060, 5 GHz Wi-Fi. No generated frames.</p>
+  <p class="mesure">65 to 110 FPS</p>
+  <p>That is what we mostly measured in Far Cry 5, depending on the scene, with dips near 50. Ultra settings, 1280 × 1024, ROG Ally Z1 Extreme and RTX 4060, 5 GHz Wi-Fi. No generated frames.</p>
   <p>Far Cry 5 is the only commercial game tried so far. We have not yet compared the same scene with the handheld alone, so we do not promise a gain.</p>
 </section>
 
@@ -146,14 +158,14 @@ tbody th { font-weight: 400; color: var(--doux); width: 30%; }
   <h2>What do I need to try it?</h2>
   <div class="deux">
     <div>
-      <h3>The PC with the graphics card</h3>
-      <ul><li>64-bit Linux, glibc 2.38 or newer</li><li>An NVIDIA card with a recent driver (tested only with an RTX 4060 on Arch Linux)</li><li>The Vulkan loader installed</li></ul>
-      <ol><li>Unpack <code>Rendeo-PC.tar.gz</code>.</li><li>Run <code>./rendeo-pc.sh code my-handheld</code> once and keep the code to yourself.</li><li>Before playing, run <code>./rendeo-pc.sh start</code>.</li></ol>
+      <h3>Your PC, with an NVIDIA card</h3>
+      <ul><li>A recent NVIDIA driver (tested only with an RTX 4060 on Arch Linux)</li><li>Linux: 64-bit, glibc 2.38 or newer, Vulkan loader installed</li><li>Windows 10 or 11: experimental, never tried yet with a real NVIDIA card</li></ul>
+      <ol><li>Linux: run <code>bash Rendeo-PC-Linux.sh</code>. Windows: unzip <code>Rendeo-PC-Windows.zip</code>, then open <code>INSTALLER.cmd</code>.</li><li>Answer Y to install.</li><li>Open Rendeo: it shows a code. Keep it to yourself.</li></ol>
     </div>
     <div>
       <h3>The handheld</h3>
       <ul><li>Windows 11, tested on a ROG Ally Z1 Extreme</li><li>A single-player, 64-bit DirectX 11 game without anti-cheat</li><li>Your home 5 GHz Wi-Fi</li></ul>
-      <ol><li>Unzip <code>Rendeo-Console.zip</code> and open <code>Rendeo.exe</code>.</li><li>Type the PC's code, only once.</li><li>Choose a game and start it.</li></ol>
+      <ol><li>Unzip <code>Rendeo-Console.zip</code>, then open <code>INSTALLER.cmd</code>.</li><li>Type the PC's code, only once.</li><li>Choose a game and start it.</li></ol>
     </div>
   </div>
   <p>The application is not code-signed: Windows may show a warning.</p>
@@ -162,9 +174,9 @@ tbody th { font-weight: 400; color: var(--doux); width: 30%; }
 <section>
   <h2>What does not work yet?</h2>
   <ul>
-    <li>Windows on the PC side, and AMD or Intel cards on the PC side.</li>
+    <li>AMD and Intel cards on the PC side, and Mac. Windows on the PC side is experimental.</li>
     <li>DirectX 12, Vulkan and 32-bit games.</li>
-    <li>Short pauses can still happen when a game loads new textures.</li>
+    <li>Pauses can still happen, mostly the first time you play a game: the handheld is learning its textures.</li>
     <li>The link is not encrypted: stay on your home network and never open port 4067 to the Internet.</li>
   </ul>
 </section>
@@ -179,6 +191,7 @@ tbody th { font-weight: 400; color: var(--doux); width: 30%; }
   <p>It is a fair question. Here is what the application does, and what you can check yourself.</p>
   <ul>
     <li><strong>In the game folder:</strong> Rendeo adds three files when the game starts and removes them when you quit. If a file with the same name is already there, such as a mod, it stops and replaces nothing. If the handheld shuts down in the middle of a game, they are removed the next time you start a game with Rendeo.</li>
+    <li><strong>On your disks:</strong> the handheld keeps up to 2 GB of textures per game. The PC uses up to 20 GB in a temporary folder, deleted when the game stops. Both always leave 20 GB free.</li>
     <li><strong>In Windows:</strong> the application installs no driver, writes nothing to the registry and does not ask for administrator rights.</li>
     <li><strong>On the network:</strong> it connects only to your PC. No account, no ads, no statistics sent.</li>
     <li><strong>The code:</strong> your PC creates it, and it holds the PC's address and a secret. At each connection, both sides prove that they know the secret without sending it. The game data itself is not encrypted.</li>
@@ -186,9 +199,10 @@ tbody th { font-weight: 400; color: var(--doux); width: 30%; }
   <h3>Why is the source code private?</h3>
   <p>It is our choice, to keep control of the project. It means you cannot read the program yourself. If that bothers you, it is better not to install it.</p>
   <h3>Do you have the right files?</h3>
-  <p>Download them only from our GitHub page, then compare their SHA-256 fingerprint. On Windows: <code>Get-FileHash Rendeo-Console.zip</code>. On Linux: <code>sha256sum Rendeo-PC.tar.gz</code>.</p>
-  <p>Rendeo-Console.zip<br><code>cab0981492744bfa7f60e0b43def7ac262ee433bdbf3aa754520d7a15b17335b</code></p>
-  <p>Rendeo-PC.tar.gz<br><code>33191e56d36436befc02ec09b990d7ade8cba34fefdb78464de6fd50589a0aaf</code></p>
+  <p>Download them only from our GitHub page, then compare their SHA-256 fingerprint. On Windows: <code>Get-FileHash Rendeo-Console.zip</code>. On Linux: <code>sha256sum Rendeo-PC-Linux.sh</code>.</p>
+  <p>Rendeo-Console.zip<br><code>fe89827701e5157ec033ce017c14ec743213b1a394ac2c964f872028c4a5707d</code></p>
+  <p>Rendeo-PC-Linux.sh<br><code>0c47d74e8c1c58a5b9b15347099cb14bac272b89aff88bacca98e86509616972</code></p>
+  <p>Rendeo-PC-Windows.zip<br><code>9ba5e1b4ffffcf5f52fb9c2e0b31d6fb0195dda14aa69a50c7493ec7b9f7ad4f</code></p>
 </section>
 
 <section>
