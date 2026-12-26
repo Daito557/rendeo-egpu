@@ -174,6 +174,23 @@ tbody th { font-weight: 400; color: var(--doux); width: 30%; }
   <p>Fortnite, Warzone, Valorant, Apex, Battlefield, GTA V, FiveM et d'autres sont bloqués exprès, pour vous éviter un bannissement. Aucune liste n'est parfaite : utilisez Rendéo pour des jeux solo seulement, jamais en ligne.</p>
 </section>
 
+<section id="confiance">
+  <h2>Pourquoi nous faire confiance ?</h2>
+  <p>Vous avez raison de vous poser la question. Voici ce que fait l'application, et ce que vous pouvez vérifier vous-même.</p>
+  <ul>
+    <li><strong>Dans le dossier du jeu :</strong> Rendéo pose trois fichiers au lancement et les retire quand vous quittez. S'il y trouve déjà un fichier du même nom, un mod par exemple, il s'arrête sans rien remplacer. Si la console s'éteint en pleine partie, ils sont retirés au prochain jeu lancé avec Rendéo.</li>
+    <li><strong>Dans Windows :</strong> l'application n'installe aucun pilote, n'écrit pas dans le registre et ne demande pas les droits d'administrateur.</li>
+    <li><strong>Sur le réseau :</strong> elle se connecte seulement à votre PC. Aucun compte, aucune publicité, aucune statistique envoyée.</li>
+    <li><strong>Le code :</strong> votre PC le fabrique, et il contient l'adresse du PC et un secret. À chaque connexion, chacun prouve à l'autre qu'il connaît ce secret, sans l'envoyer. Les données du jeu, elles, ne sont pas chiffrées.</li>
+  </ul>
+  <h3>Pourquoi le code source est-il privé ?</h3>
+  <p>C'est notre choix, pour garder la main sur le projet. Vous ne pouvez donc pas relire le programme vous-même. Si cela vous gêne, mieux vaut ne pas l'installer.</p>
+  <h3>Avez-vous les bons fichiers ?</h3>
+  <p>Téléchargez-les seulement depuis notre page GitHub, puis comparez leur empreinte SHA-256. Sous Windows : <code>Get-FileHash Rendeo-Console.zip</code>. Sous Linux : <code>sha256sum Rendeo-PC.tar.gz</code>.</p>
+  <p>Rendeo-Console.zip<br><code>cab0981492744bfa7f60e0b43def7ac262ee433bdbf3aa754520d7a15b17335b</code></p>
+  <p>Rendeo-PC.tar.gz<br><code>33191e56d36436befc02ec09b990d7ade8cba34fefdb78464de6fd50589a0aaf</code></p>
+</section>
+
 <section>
   <h2>Un souci dans un jeu ?</h2>
   <p>Vos retours décident de ce qu'on corrige ensuite. <a href="https://github.com/Daito557/rendeo-egpu/issues">Ouvrez un message par jeu sur GitHub</a> avec le nom du jeu, votre console, votre carte graphique et ce qui se passe. Ne donnez jamais votre code ni vos fichiers <code>.cle</code>.</p>
