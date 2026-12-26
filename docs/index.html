@@ -174,6 +174,23 @@ tbody th { font-weight: 400; color: var(--doux); width: 30%; }
   <p>Fortnite, Warzone, Valorant, Apex, Battlefield, GTA V, FiveM and others are blocked on purpose, to keep you from being banned. No list is perfect: use Rendeo for single-player games only, never online.</p>
 </section>
 
+<section id="trust">
+  <h2>Why should you trust us?</h2>
+  <p>It is a fair question. Here is what the application does, and what you can check yourself.</p>
+  <ul>
+    <li><strong>In the game folder:</strong> Rendeo adds three files when the game starts and removes them when you quit. If a file with the same name is already there, such as a mod, it stops and replaces nothing. If the handheld shuts down in the middle of a game, they are removed the next time you start a game with Rendeo.</li>
+    <li><strong>In Windows:</strong> the application installs no driver, writes nothing to the registry and does not ask for administrator rights.</li>
+    <li><strong>On the network:</strong> it connects only to your PC. No account, no ads, no statistics sent.</li>
+    <li><strong>The code:</strong> your PC creates it, and it holds the PC's address and a secret. At each connection, both sides prove that they know the secret without sending it. The game data itself is not encrypted.</li>
+  </ul>
+  <h3>Why is the source code private?</h3>
+  <p>It is our choice, to keep control of the project. It means you cannot read the program yourself. If that bothers you, it is better not to install it.</p>
+  <h3>Do you have the right files?</h3>
+  <p>Download them only from our GitHub page, then compare their SHA-256 fingerprint. On Windows: <code>Get-FileHash Rendeo-Console.zip</code>. On Linux: <code>sha256sum Rendeo-PC.tar.gz</code>.</p>
+  <p>Rendeo-Console.zip<br><code>cab0981492744bfa7f60e0b43def7ac262ee433bdbf3aa754520d7a15b17335b</code></p>
+  <p>Rendeo-PC.tar.gz<br><code>33191e56d36436befc02ec09b990d7ade8cba34fefdb78464de6fd50589a0aaf</code></p>
+</section>
+
 <section>
   <h2>A problem in a game?</h2>
   <p>Your reports decide what gets fixed next. <a href="https://github.com/Daito557/rendeo-egpu/issues">Open one report per game on GitHub</a> with the name of the game, your handheld, your graphics card and what happens. Never post your code or your <code>.cle</code> files.</p>
