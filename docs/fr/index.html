@@ -67,17 +67,20 @@ tbody th { font-weight: 400; color: var(--doux); width: 30%; }
 .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2.5rem; }
 .deux ol, .deux ul { padding-left: 1.25rem; }
 .mesure { font: 600 clamp(2.4rem, 7vw, 3.8rem)/1.1 var(--titre); margin-bottom: .4rem; }
+.vues { display: grid; grid-template-columns: 1.45fr 1fr; gap: 1.5rem; align-items: start; }
+.vues figure { margin: 0; } .vues img { width: 100%; height: auto; border: 1px solid var(--trait); border-radius: 10px; display: block; }
+.vues figcaption { color: var(--doux); font-size: 1rem; margin-top: .6rem; }
 .pied { margin-top: 4rem; padding: 1.75rem 0 3rem; border-top: 1px solid var(--trait); color: var(--doux); font-size: 1rem; }
 
 @media (max-width: 44rem) {
   .liaison { grid-template-columns: 1fr; }
   .machine svg { max-width: 7.5rem; }
-  .deux { grid-template-columns: 1fr; }
+  .deux, .vues { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .voie i { animation: none; } }
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Rendéo eGPU","alternateName":"Rendeo eGPU","applicationCategory":"GameApplication","operatingSystem":"Windows 11 (console), Linux 64 bits (PC)","softwareVersion":"0.1-beta","inLanguage":"fr","description":"eGPU sans fil pour ROG Ally : le jeu tourne sur la console, une carte NVIDIA distante le dessine par le Wi-Fi (GPU over IP, DirectX 11).","url":"https://daito557.github.io/rendeo-egpu/fr/","downloadUrl":"https://github.com/Daito557/rendeo-egpu/releases/tag/v0.1-beta","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Taylor"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Rendéo eGPU","alternateName":"Rendeo eGPU","applicationCategory":"GameApplication","operatingSystem":"Windows 11 (console), Linux 64 bits (PC), Windows 10/11 (PC, expérimental)","softwareVersion":"0.2-beta","inLanguage":"fr","description":"eGPU sans fil pour ROG Ally : le jeu tourne sur la console, une carte NVIDIA distante le dessine par le Wi-Fi (GPU over IP, DirectX 11).","url":"https://daito557.github.io/rendeo-egpu/fr/","downloadUrl":"https://github.com/Daito557/rendeo-egpu/releases/tag/v0.2-beta","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Taylor"}}
 </script>
 </head>
 <body>
@@ -92,7 +95,7 @@ tbody th { font-weight: 400; color: var(--doux); width: 30%; }
   <h1>Votre ROG Ally, dessinée par la carte graphique de votre PC</h1>
   <p>Le jeu reste sur la console. Votre propre carte NVIDIA fait le dessin, à travers le Wi-Fi de la maison. Sans boîtier et sans câble entre les deux.</p>
   <div class="boutons">
-    <a class="bouton" href="https://github.com/Daito557/rendeo-egpu/releases/tag/v0.1-beta">Télécharger la bêta 0.1</a>
+    <a class="bouton" href="https://github.com/Daito557/rendeo-egpu/releases/tag/v0.2-beta">Télécharger la bêta 0.2</a>
     <a href="#installer">Voir ce qu'il faut</a>
   </div>
 </div>
@@ -115,6 +118,15 @@ tbody th { font-weight: 400; color: var(--doux); width: 30%; }
 </div>
 
 <section>
+  <h2>À quoi ça ressemble ?</h2>
+  <div class="vues">
+    <figure><img src="/rendeo-egpu/photos/console.png" width="964" height="821" alt="Console de Rendéo : serveur prêt, RTX 4060 trouvée, ligne de commande vide"><figcaption>La console : serveur, carte et erreurs</figcaption></figure>
+    <figure><img src="/rendeo-egpu/photos/jouer.png" width="660" height="889" alt="Page de Rendéo sur la ROG, avec Far Cry 5 dans la liste des jeux"><figcaption>Sur la ROG : on choisit un jeu et on joue</figcaption></figure>
+  </div>
+  <p style="margin-top:1rem">Vraies captures de notre installation. L'adresse du PC a été masquée.</p>
+</section>
+
+<section>
   <h2>Comment booster les FPS de sa ROG Ally ?</h2>
   <p>Commencez par le plus simple : pilotes à jour, mode Turbo sur secteur, réglages du jeu un peu plus bas, FSR activé. Une eGPU avec câble est la solution la plus solide si vous voulez aller plus loin.</p>
   <p>Rendéo essaie un autre chemin : emprunter la carte graphique d'un PC que vous avez déjà.</p>
@@ -122,8 +134,8 @@ tbody th { font-weight: 400; color: var(--doux); width: 30%; }
 
 <section>
   <h2>Une eGPU sans câble, c'est possible ?</h2>
-  <p class="mesure">60 à 95 FPS</p>
-  <p>C'est ce que nous avons mesuré dans Far Cry 5, selon l'endroit du jeu. Réglages ultra, 1280 × 1024, ROG Ally Z1 Extreme et RTX 4060, Wi-Fi 5 GHz. Aucune image n'est inventée.</p>
+  <p class="mesure">65 à 110 FPS</p>
+  <p>C'est ce que nous avons mesuré le plus souvent dans Far Cry 5, selon l'endroit du jeu, avec des creux vers 50. Réglages ultra, 1280 × 1024, ROG Ally Z1 Extreme et RTX 4060, Wi-Fi 5 GHz. Aucune image n'est inventée.</p>
   <p>Far Cry 5 est le seul vrai jeu essayé pour l'instant. Nous n'avons pas encore comparé avec la console seule au même endroit, donc nous ne promettons pas de gain.</p>
 </section>
 
@@ -146,14 +158,14 @@ tbody th { font-weight: 400; color: var(--doux); width: 30%; }
   <h2>Que faut-il pour l'essayer ?</h2>
   <div class="deux">
     <div>
-      <h3>Le PC avec la carte graphique</h3>
-      <ul><li>Linux 64 bits, glibc 2.38 ou plus récent</li><li>Une carte NVIDIA avec un pilote récent (essayé seulement avec une RTX 4060 sous Arch Linux)</li><li>Le chargeur Vulkan installé</li></ul>
-      <ol><li>Décompressez <code>Rendeo-PC.tar.gz</code>.</li><li>Lancez une fois <code>./rendeo-pc.sh code ma-console</code> et gardez le code pour vous.</li><li>Avant de jouer, lancez <code>./rendeo-pc.sh start</code>.</li></ol>
+      <h3>Votre PC, avec une carte NVIDIA</h3>
+      <ul><li>Un pilote NVIDIA récent (essayé seulement avec une RTX 4060 sous Arch Linux)</li><li>Linux : 64 bits, glibc 2.38 ou plus récent, chargeur Vulkan installé</li><li>Windows 10 ou 11 : expérimental, pas encore essayé avec une vraie carte NVIDIA</li></ul>
+      <ol><li>Linux : lancez <code>bash Rendeo-PC-Linux.sh</code>. Windows : décompressez <code>Rendeo-PC-Windows.zip</code>, puis ouvrez <code>INSTALLER.cmd</code>.</li><li>Répondez O pour installer.</li><li>Ouvrez Rendéo : il affiche un code. Gardez-le pour vous.</li></ol>
     </div>
     <div>
       <h3>La console</h3>
       <ul><li>Windows 11, essayé sur ROG Ally Z1 Extreme</li><li>Un jeu solo DirectX 11 en 64 bits, sans anti-cheat</li><li>Le Wi-Fi 5 GHz de la maison</li></ul>
-      <ol><li>Décompressez <code>Rendeo-Console.zip</code> et ouvrez <code>Rendeo.exe</code>.</li><li>Tapez le code du PC, une seule fois.</li><li>Choisissez un jeu et lancez-le.</li></ol>
+      <ol><li>Décompressez <code>Rendeo-Console.zip</code>, puis ouvrez <code>INSTALLER.cmd</code>.</li><li>Tapez le code du PC, une seule fois.</li><li>Choisissez un jeu et lancez-le.</li></ol>
     </div>
   </div>
   <p>L'application n'est pas signée : Windows peut afficher un avertissement.</p>
@@ -162,9 +174,9 @@ tbody th { font-weight: 400; color: var(--doux); width: 30%; }
 <section>
   <h2>Qu'est-ce qui ne marche pas encore ?</h2>
   <ul>
-    <li>Le PC sous Windows, et les cartes AMD ou Intel côté PC.</li>
+    <li>Les cartes AMD et Intel côté PC, et le Mac. Le PC sous Windows est expérimental.</li>
     <li>Les jeux DirectX 12, Vulkan ou 32 bits.</li>
-    <li>De petites pauses restent possibles quand un jeu charge de nouvelles textures.</li>
+    <li>Des pauses restent possibles, surtout à la première partie d'un jeu : la console apprend ses textures.</li>
     <li>La liaison n'est pas chiffrée : restez sur le réseau de la maison et n'ouvrez jamais le port 4067 sur Internet.</li>
   </ul>
 </section>
@@ -179,6 +191,7 @@ tbody th { font-weight: 400; color: var(--doux); width: 30%; }
   <p>Vous avez raison de vous poser la question. Voici ce que fait l'application, et ce que vous pouvez vérifier vous-même.</p>
   <ul>
     <li><strong>Dans le dossier du jeu :</strong> Rendéo pose trois fichiers au lancement et les retire quand vous quittez. S'il y trouve déjà un fichier du même nom, un mod par exemple, il s'arrête sans rien remplacer. Si la console s'éteint en pleine partie, ils sont retirés au prochain jeu lancé avec Rendéo.</li>
+    <li><strong>Sur vos disques :</strong> la console garde jusqu'à 2 Go de textures par jeu. Le PC utilise jusqu'à 20 Go dans un dossier provisoire, effacé quand le jeu s'arrête. Les deux laissent toujours 20 Go libres.</li>
     <li><strong>Dans Windows :</strong> l'application n'installe aucun pilote, n'écrit pas dans le registre et ne demande pas les droits d'administrateur.</li>
     <li><strong>Sur le réseau :</strong> elle se connecte seulement à votre PC. Aucun compte, aucune publicité, aucune statistique envoyée.</li>
     <li><strong>Le code :</strong> votre PC le fabrique, et il contient l'adresse du PC et un secret. À chaque connexion, chacun prouve à l'autre qu'il connaît ce secret, sans l'envoyer. Les données du jeu, elles, ne sont pas chiffrées.</li>
@@ -186,9 +199,10 @@ tbody th { font-weight: 400; color: var(--doux); width: 30%; }
   <h3>Pourquoi le code source est-il privé ?</h3>
   <p>C'est notre choix, pour garder la main sur le projet. Vous ne pouvez donc pas relire le programme vous-même. Si cela vous gêne, mieux vaut ne pas l'installer.</p>
   <h3>Avez-vous les bons fichiers ?</h3>
-  <p>Téléchargez-les seulement depuis notre page GitHub, puis comparez leur empreinte SHA-256. Sous Windows : <code>Get-FileHash Rendeo-Console.zip</code>. Sous Linux : <code>sha256sum Rendeo-PC.tar.gz</code>.</p>
-  <p>Rendeo-Console.zip<br><code>cab0981492744bfa7f60e0b43def7ac262ee433bdbf3aa754520d7a15b17335b</code></p>
-  <p>Rendeo-PC.tar.gz<br><code>33191e56d36436befc02ec09b990d7ade8cba34fefdb78464de6fd50589a0aaf</code></p>
+  <p>Téléchargez-les seulement depuis notre page GitHub, puis comparez leur empreinte SHA-256. Sous Windows : <code>Get-FileHash Rendeo-Console.zip</code>. Sous Linux : <code>sha256sum Rendeo-PC-Linux.sh</code>.</p>
+  <p>Rendeo-Console.zip<br><code>fe89827701e5157ec033ce017c14ec743213b1a394ac2c964f872028c4a5707d</code></p>
+  <p>Rendeo-PC-Linux.sh<br><code>0c47d74e8c1c58a5b9b15347099cb14bac272b89aff88bacca98e86509616972</code></p>
+  <p>Rendeo-PC-Windows.zip<br><code>9ba5e1b4ffffcf5f52fb9c2e0b31d6fb0195dda14aa69a50c7493ec7b9f7ad4f</code></p>
 </section>
 
 <section>
