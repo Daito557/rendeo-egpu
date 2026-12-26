@@ -1,5 +1,9 @@
 # Rendeo eGPU - boost your ROG Ally with your own PC's graphics card
 
+### [Download the beta / Telecharger la beta (0.1)](https://github.com/Daito557/rendeo-egpu/releases/tag/v0.1-beta)
+
+**GPU over IP for DirectX 11 games: the game runs on the ROG Ally, a remote NVIDIA GPU in your own PC renders it over Wi-Fi.**
+
 **Early beta, version 0.1.** A wireless external GPU for Windows handheld gaming PCs: the game runs on the handheld, your home PC's graphics card draws it, and the picture comes back over your Wi-Fi.
 This is not remote desktop: the game stays on your device.
 
@@ -10,6 +14,19 @@ Rendeo explores another one: borrowing the graphics card of a PC you already own
 ## Comment booster sa ROG Ally ?
 Rendeo sert a utiliser la carte graphique de **votre propre** PC depuis la console, par le Wi-Fi de la maison, sans boitier ni cable.
 Le jeu tourne sur la console ; la carte du PC dessine, et l'image revient sur la console. Mesure pour l'instant dans un seul jeu, Far Cry 5 (ultra, 1280x1024, ROG Ally Z1 Extreme et RTX 4060 en Wi-Fi 5 GHz) : environ 60 a 95 images calculees par seconde selon l'endroit, aucune image inventee. La comparaison avec la console seule, au meme endroit, reste a faire.
+
+## Rendeo or Moonlight: what is the difference?
+| | Game streaming (Moonlight, Sunshine, Steam Link, Parsec) | Rendeo (remote GPU rendering) |
+|---|---|---|
+| Where the game is installed and runs | on the PC | **on the handheld** |
+| What the PC does | runs the whole game | only draws, with its graphics card |
+| What travels to the PC | your controls | the game's Direct3D 11 drawing commands |
+| What comes back | compressed video and sound | compressed pictures |
+| Maturity | mature, works with most games | early beta, one commercial game tried |
+
+If your games are already installed on the PC, streaming is the simpler choice. Rendeo is for games that live on the handheld: a network GPU, or "wireless eGPU". It only works inside the games you start with it; it does not add a graphics card to Windows itself.
+
+**En francais :** en streaming, le jeu tourne sur le PC et la console affiche la video. Avec Rendeo, le jeu est installe et tourne sur la console ; la carte graphique du PC, a distance, fait seulement le dessin, et l'image revient compressee par le Wi-Fi.
 
 ## Install
 Download both files from the Releases page of this repository, the only official source.
